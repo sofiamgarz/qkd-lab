@@ -1,0 +1,35 @@
+[project]
+name = "qkd-lab"
+version = "0.1.0"
+description = "Quantum key distribution from the physics up: BB84, Cascade, privacy amplification, decoy states, Bell tests and certified randomness"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = ["numpy>=1.26", "matplotlib>=3.8"]
+
+[project.optional-dependencies]
+quantum = ["qiskit>=1.2", "qiskit-aer>=0.15"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+qkd = "qkdlab.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/qkdlab"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+# Channel() and Setup() defaults are frozen (immutable) dataclasses, so sharing them is safe
+ignore = ["B008"]
